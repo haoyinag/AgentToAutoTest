@@ -1,0 +1,10 @@
+# Reference Maestro Android Flow (for real device/emulator usage)
+appId: com.example.demotodo
+---
+- launchApp
+- tapOn:
+    id: "todo-input"
+- inputText: "Buy milk"
+- tapOn:
+    id: "add-todo-button"
+- assertVisible: "Buy milk"

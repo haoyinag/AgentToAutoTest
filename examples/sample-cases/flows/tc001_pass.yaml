@@ -1,0 +1,4 @@
+outcome: PASS
+summary: "'Buy milk' rendered in active todo list."
+expected: "Buy milk"
+actual: "Buy milk"

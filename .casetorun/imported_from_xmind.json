@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "suite_name": "Demo Todo App (XMind Sample)",
+  "source_file": "examples\\sample-cases\\sample_cases.xmind",
+  "generated_at": "2026-12-18T09:22:24.426894Z",
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "Add a new todo item",
+      "module": "Todo",
+      "priority": "P0",
+      "preconditions": [
+        "App is launched on Home screen"
+      ],
+      "steps": [
+        "Enter Buy milk and tap Add"
+      ],
+      "test_data": {},
+      "tags": [],
+      "source_ref": "sample_cases.xmind#sheet0/m1/c1",
+      "acceptance_criteria": [
+        {
+          "id": "TC-001-AC-1",
+          "description": "Buy milk displayed in active list",
+          "expected": "Buy milk displayed in active list",
+          "required": true,
+          "automation_mode": "automated",
+          "clarification_note": null,
+          "required_evidence": [
+            "log"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TC-002",
+      "title": "Archive completed tasks older than N days",
+      "module": "Todo",
+      "priority": "P1",
+      "preconditions": [],
+      "steps": [
+        "Enable Auto-Archive"
+      ],
+      "test_data": {},
+      "tags": [],
+      "source_ref": "sample_cases.xmind#sheet0/m1/c2",
+      "acceptance_criteria": [
+        {
+          "id": "TC-002-AC-1",
+          "description": "TBD",
+          "expected": "TBD",
+          "required": true,
+          "automation_mode": "needs_clarification",
+          "clarification_note": "Ambiguous expected result in XMind: 'TBD'.",
+          "required_evidence": [
+            "log"
+          ]
+        }
+      ]
+    }
+  ]
+}

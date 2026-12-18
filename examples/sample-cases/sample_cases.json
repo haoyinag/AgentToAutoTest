@@ -1,0 +1,176 @@
+{
+  "schema_version": "0.1",
+  "suite_name": "Demo Todo App — 8 Trust Scenarios",
+  "source_file": "examples/sample-cases/sample_cases.json",
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "Add a new todo item (Normal PASS)",
+      "module": "todo",
+      "priority": "P0",
+      "preconditions": ["App is launched on Home screen"],
+      "steps": ["Enter 'Buy milk' into task input", "Tap Add button"],
+      "tags": ["smoke", "scenario-pass"],
+      "source_ref": "sample_cases.json#TC-001",
+      "acceptance_criteria": [
+        {
+          "id": "TC-001-AC-1",
+          "description": "New item 'Buy milk' is visible in the todo list",
+          "expected": "'Buy milk' displayed in active list",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log", "screenshot"]
+        }
+      ]
+    },
+    {
+      "id": "TC-002",
+      "title": "Remaining counter updates after completion (Business Assertion FAIL)",
+      "module": "todo",
+      "priority": "P0",
+      "preconditions": ["At least 1 active todo exists"],
+      "steps": ["Tap checkbox next to 'Buy milk'"],
+      "tags": ["scenario-fail"],
+      "source_ref": "sample_cases.json#TC-002",
+      "acceptance_criteria": [
+        {
+          "id": "TC-002-AC-1",
+          "description": "Remaining count decrements from 1 to 0",
+          "expected": "0 items left",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log", "screenshot"]
+        }
+      ]
+    },
+    {
+      "id": "TC-003",
+      "title": "Sync todo items to cloud (Environment BLOCKED)",
+      "module": "sync",
+      "priority": "P1",
+      "preconditions": ["Test staging sync server is reachable"],
+      "steps": ["Tap Sync button"],
+      "tags": ["scenario-blocked"],
+      "source_ref": "sample_cases.json#TC-003",
+      "acceptance_criteria": [
+        {
+          "id": "TC-003-AC-1",
+          "description": "Sync completes and shows timestamp",
+          "expected": "Last synced: just now",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log"]
+        }
+      ]
+    },
+    {
+      "id": "TC-004",
+      "title": "Delete todo item with malformed script (Script ERROR)",
+      "module": "todo",
+      "priority": "P1",
+      "preconditions": ["At least 1 todo exists"],
+      "steps": ["Swipe left and tap Delete"],
+      "tags": ["scenario-error"],
+      "source_ref": "sample_cases.json#TC-004",
+      "acceptance_criteria": [
+        {
+          "id": "TC-004-AC-1",
+          "description": "Deleted item disappears from list",
+          "expected": "Item removed",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log"]
+        }
+      ]
+    },
+    {
+      "id": "TC-005",
+      "title": "Export todo list and check tactile haptic feedback (PARTIAL)",
+      "module": "export",
+      "priority": "P2",
+      "preconditions": ["At least 1 todo exists"],
+      "steps": ["Tap Export button"],
+      "tags": ["scenario-partial"],
+      "source_ref": "sample_cases.json#TC-005",
+      "acceptance_criteria": [
+        {
+          "id": "TC-005-AC-1",
+          "description": "Export confirmation toast is shown",
+          "expected": "Exported successfully",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log", "screenshot"]
+        },
+        {
+          "id": "TC-005-AC-2",
+          "description": "Physical device triggers subtle haptic vibration",
+          "expected": "Tactile haptic feedback felt by tester",
+          "required": true,
+          "automation_mode": "manual",
+          "required_evidence": []
+        }
+      ]
+    },
+    {
+      "id": "TC-006",
+      "title": "Archive completed tasks older than N days (NEEDS_CLARIFICATION)",
+      "module": "archive",
+      "priority": "P2",
+      "preconditions": ["Completed tasks exist"],
+      "steps": ["Tap Auto-Archive toggle"],
+      "tags": ["scenario-clarification"],
+      "source_ref": "sample_cases.json#TC-006",
+      "acceptance_criteria": [
+        {
+          "id": "TC-006-AC-1",
+          "description": "Default archive retention threshold is TBD",
+          "expected": "TBD",
+          "required": true,
+          "automation_mode": "needs_clarification",
+          "clarification_note": "Product spec does not define whether default N is 7 days or 30 days.",
+          "required_evidence": ["log"]
+        }
+      ]
+    },
+    {
+      "id": "TC-007",
+      "title": "Intermittent network refresh (FLAKY retry preservation)",
+      "module": "sync",
+      "priority": "P1",
+      "preconditions": ["Logged in on test account"],
+      "steps": ["Pull to refresh"],
+      "tags": ["scenario-flaky"],
+      "source_ref": "sample_cases.json#TC-007",
+      "acceptance_criteria": [
+        {
+          "id": "TC-007-AC-1",
+          "description": "List refreshes without crash",
+          "expected": "Updated list rendered",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log", "screenshot"]
+        }
+      ]
+    },
+    {
+      "id": "TC-008",
+      "title": "Claimed PASS without required evidence (Anti-Hallucination Gate)",
+      "module": "security",
+      "priority": "P0",
+      "preconditions": ["App is launched"],
+      "steps": ["Execute flow that emits no screenshot/log"],
+      "tags": ["scenario-missing-evidence"],
+      "source_ref": "sample_cases.json#TC-008",
+      "acceptance_criteria": [
+        {
+          "id": "TC-008-AC-1",
+          "description": "Must reject PASS when required screenshot/log evidence is missing",
+          "expected": "Verified with screenshot and log",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log", "screenshot"]
+        }
+      ]
+    }
+  ]
+}

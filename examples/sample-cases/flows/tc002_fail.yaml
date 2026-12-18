@@ -1,0 +1,4 @@
+outcome: FAIL
+summary: "Assertion failed: counter still displays '1 items left' after completing task."
+expected: "0 items left"
+actual: "1 items left"

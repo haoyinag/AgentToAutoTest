@@ -1,0 +1,4 @@
+outcome: FLAKY_PASS
+summary: "Simulated flaky refresh that fails on attempt 1 and passes on attempt 2."
+expected: "Updated list rendered"
+actual: "Updated list rendered"

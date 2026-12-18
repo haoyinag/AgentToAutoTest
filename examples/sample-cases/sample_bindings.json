@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.1",
+  "bindings": [
+    {
+      "ac_id": "TC-001-AC-1",
+      "case_id": "TC-001",
+      "adapter": "fake",
+      "script_path": "flows/tc001_pass.yaml",
+      "approval_status": "approved",
+      "target_env": "test"
+    },
+    {
+      "ac_id": "TC-002-AC-1",
+      "case_id": "TC-002",
+      "adapter": "fake",
+      "script_path": "flows/tc002_fail.yaml",
+      "approval_status": "approved",
+      "target_env": "test"
+    },
+    {
+      "ac_id": "TC-003-AC-1",
+      "case_id": "TC-003",
+      "adapter": "fake",
+      "script_path": "flows/tc003_blocked.yaml",
+      "approval_status": "approved",
+      "target_env": "test"
+    },
+    {
+      "ac_id": "TC-004-AC-1",
+      "case_id": "TC-004",
+      "adapter": "fake",
+      "script_path": "flows/tc004_error.yaml",
+      "approval_status": "approved",
+      "target_env": "test"
+    },
+    {
+      "ac_id": "TC-005-AC-1",
+      "case_id": "TC-005",
+      "adapter": "fake",
+      "script_path": "flows/tc005_partial_pass.yaml",
+      "approval_status": "approved",
+      "target_env": "test"
+    },
+    {
+      "ac_id": "TC-007-AC-1",
+      "case_id": "TC-007",
+      "adapter": "fake",
+      "script_path": "flows/tc007_flaky.yaml",
+      "approval_status": "approved",
+      "target_env": "test"
+    },
+    {
+      "ac_id": "TC-008-AC-1",
+      "case_id": "TC-008",
+      "adapter": "fake",
+      "script_path": "flows/tc008_missing_evidence.yaml",
+      "approval_status": "approved",
+      "target_env": "test"
+    }
+  ]
+}
