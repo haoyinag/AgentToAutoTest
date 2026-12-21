@@ -1,0 +1,176 @@
+{
+  "schema_version": "0.1",
+  "suite_name": "待办事项示例 App — 8 大可信测试场景",
+  "source_file": "examples/sample-cases-zh/sample_cases.json",
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "新增待办事项并正常展示（正常通过 PASS）",
+      "module": "待办管理",
+      "priority": "P0",
+      "preconditions": ["App 已启动并位于待办首页"],
+      "steps": ["在输入框中输入“买牛奶”", "点击“添加”按钮"],
+      "tags": ["冒烟测试", "正常通过"],
+      "source_ref": "sample_cases.json#TC-001",
+      "acceptance_criteria": [
+        {
+          "id": "TC-001-AC-1",
+          "description": "待办列表中成功显示新条目“买牛奶”",
+          "expected": "待办列表展示“买牛奶”",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log", "screenshot"]
+        }
+      ]
+    },
+    {
+      "id": "TC-002",
+      "title": "勾选完成待办后剩余计数应减一（业务断言失败 FAIL）",
+      "module": "待办管理",
+      "priority": "P0",
+      "preconditions": ["列表中至少存在 1 条未完成待办"],
+      "steps": ["点击“买牛奶”左侧复选框将其标记为已完成"],
+      "tags": ["业务缺陷"],
+      "source_ref": "sample_cases.json#TC-002",
+      "acceptance_criteria": [
+        {
+          "id": "TC-002-AC-1",
+          "description": "页面底部剩余未完成计数应从 1 更新为 0",
+          "expected": "剩余 0 项待办",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log", "screenshot"]
+        }
+      ]
+    },
+    {
+      "id": "TC-003",
+      "title": "将待办列表同步至云端测试服（环境阻塞 BLOCKED）",
+      "module": "云端同步",
+      "priority": "P1",
+      "preconditions": ["测试环境同步服务处于可访问状态"],
+      "steps": ["点击右上角“同步”按钮"],
+      "tags": ["环境阻塞"],
+      "source_ref": "sample_cases.json#TC-003",
+      "acceptance_criteria": [
+        {
+          "id": "TC-003-AC-1",
+          "description": "同步完成并展示最新同步时间戳",
+          "expected": "显示“刚刚已同步”",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log"]
+        }
+      ]
+    },
+    {
+      "id": "TC-004",
+      "title": "左滑删除待办事项（脚本异常 ERROR，非业务缺陷）",
+      "module": "待办管理",
+      "priority": "P1",
+      "preconditions": ["列表中至少存在 1 条待办"],
+      "steps": ["左滑目标条目并点击“删除”"],
+      "tags": ["脚本异常"],
+      "source_ref": "sample_cases.json#TC-004",
+      "acceptance_criteria": [
+        {
+          "id": "TC-004-AC-1",
+          "description": "被删除条目从列表中消失",
+          "expected": "列表不再显示该条目",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log"]
+        }
+      ]
+    },
+    {
+      "id": "TC-005",
+      "title": "导出待办清单并确认触感震动反馈（部分通过 PARTIAL）",
+      "module": "数据导出",
+      "priority": "P2",
+      "preconditions": ["列表中至少存在 1 条待办"],
+      "steps": ["点击“导出”按钮"],
+      "tags": ["部分验收"],
+      "source_ref": "sample_cases.json#TC-005",
+      "acceptance_criteria": [
+        {
+          "id": "TC-005-AC-1",
+          "description": "界面弹出“导出成功”提示 Toast",
+          "expected": "显示“导出成功”",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log", "screenshot"]
+        },
+        {
+          "id": "TC-005-AC-2",
+          "description": "手机硬件触发轻微触感震动反馈（需真机人工感受）",
+          "expected": "测试人员感受到轻微震动反馈",
+          "required": true,
+          "automation_mode": "manual",
+          "required_evidence": []
+        }
+      ]
+    },
+    {
+      "id": "TC-006",
+      "title": "自动归档超过 N 天的已完成待办（需求歧义 NEEDS_CLARIFICATION）",
+      "module": "自动归档",
+      "priority": "P2",
+      "preconditions": ["存在历史已完成待办"],
+      "steps": ["开启“自动归档”开关"],
+      "tags": ["需求待确认"],
+      "source_ref": "sample_cases.json#TC-006",
+      "acceptance_criteria": [
+        {
+          "id": "TC-006-AC-1",
+          "description": "默认自动归档天数 N 尚未在需求中明确",
+          "expected": "待确认",
+          "required": true,
+          "automation_mode": "needs_clarification",
+          "clarification_note": "产品需求文档未明确默认归档周期 N 是 7 天还是 30 天，禁止自行臆断。",
+          "required_evidence": ["log"]
+        }
+      ]
+    },
+    {
+      "id": "TC-007",
+      "title": "弱网环境下拉刷新待办列表（不稳定重试 FLAKY，保留首次失败）",
+      "module": "云端同步",
+      "priority": "P1",
+      "preconditions": ["测试账号已登录"],
+      "steps": ["在首页下拉刷新列表"],
+      "tags": ["稳定性", "Flaky"],
+      "source_ref": "sample_cases.json#TC-007",
+      "acceptance_criteria": [
+        {
+          "id": "TC-007-AC-1",
+          "description": "下拉刷新后列表正常渲染且不崩溃",
+          "expected": "最新列表正常渲染",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log", "screenshot"]
+        }
+      ]
+    },
+    {
+      "id": "TC-008",
+      "title": "无执行证据却声称通过（反幻觉门禁拦截，降级为 ERROR）",
+      "module": "质量门禁",
+      "priority": "P0",
+      "preconditions": ["App 已启动"],
+      "steps": ["执行一个未产出截图与日志却上报 PASS 的脚本"],
+      "tags": ["反幻觉", "证据完整性"],
+      "source_ref": "sample_cases.json#TC-008",
+      "acceptance_criteria": [
+        {
+          "id": "TC-008-AC-1",
+          "description": "当必需的截图与日志证据缺失时，系统必须拒绝判定为 PASS",
+          "expected": "附带有效截图和运行日志",
+          "required": true,
+          "automation_mode": "automated",
+          "required_evidence": ["log", "screenshot"]
+        }
+      ]
+    }
+  ]
+}

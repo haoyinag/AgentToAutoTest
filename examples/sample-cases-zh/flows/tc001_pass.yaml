@@ -1,0 +1,4 @@
+outcome: PASS
+summary: "待办列表已成功渲染“买牛奶”，截图与日志证据完整。"
+expected: "买牛奶"
+actual: "买牛奶"

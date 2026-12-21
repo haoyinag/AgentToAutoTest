@@ -13,13 +13,7 @@ from casetorun.core.models import (
     TestCase,
     TestSuiteIR,
 )
-
-AMBIGUITY_MARKERS = ("tbd", "todo", "待确认", "待定", "不明确", "???")
-
-
-def _looks_ambiguous(text: str) -> bool:
-    lowered = text.strip().lower()
-    return not lowered or any(marker in lowered for marker in AMBIGUITY_MARKERS)
+from casetorun.parsers.xmind_tree import looks_ambiguous, parse_xmind_sheets
 
 
 class JsonCaseParser:
@@ -27,6 +21,15 @@ class JsonCaseParser:
 
     def parse(self, path: Path) -> TestSuiteIR:
         raw = json.loads(path.read_text(encoding="utf-8"))
+
+        # Exported XMind tree JSON: {"title": "...", "sheets": [{"rootTopic": {...}}]}
+        if isinstance(raw, dict) and isinstance(raw.get("sheets"), list):
+            return parse_xmind_sheets(
+                sheets=raw["sheets"],
+                suite_name_fallback=str(raw.get("title") or path.stem),
+                source_file=str(path),
+                source_name=path.name,
+            )
 
         # Native TestSuiteIR payload
         if isinstance(raw, dict) and "cases" in raw and isinstance(raw["cases"], list):
@@ -79,7 +82,7 @@ class JsonCaseParser:
             )
         else:
             for ac_idx, exp in enumerate(expected_list, start=1):
-                if _looks_ambiguous(exp):
+                if looks_ambiguous(exp):
                     acs.append(
                         AcceptanceCriterion(
                             id=f"{case_id}-AC-{ac_idx}",

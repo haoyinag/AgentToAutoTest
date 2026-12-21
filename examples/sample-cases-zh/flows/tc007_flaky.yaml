@@ -1,0 +1,4 @@
+outcome: FLAKY_PASS
+summary: "模拟弱网抖动：第 1 次尝试超时失败，第 2 次重试通过。"
+expected: "最新列表正常渲染"
+actual: "最新列表正常渲染"

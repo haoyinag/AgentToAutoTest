@@ -27,8 +27,8 @@ pip install -e .
 # 2. 初始化工作区
 casetorun init
 
-# 3. 使用内置 FakeAdapter 运行完整的 8 大场景验证套件
-casetorun run --cases examples/sample-cases/sample_cases.json --bindings examples/sample-cases/sample_bindings.json --adapter fake
+# 3. 使用内置 FakeAdapter 运行完整的 8 大场景中文验证套件
+casetorun run --cases examples/sample-cases-zh/sample_cases.json --bindings examples/sample-cases-zh/sample_bindings.json --adapter fake --retries 1 --lang zh-CN
 ```
 
 运行完成后，可在 `.casetorun/runs/<run_id>/` 查看 `report.json` 与单文件自包含的 `report.html`。

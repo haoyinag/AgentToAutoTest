@@ -1,0 +1,4 @@
+outcome: FAIL
+summary: "业务断言失败：勾选完成后，页面底部仍显示“剩余 1 项待办”。"
+expected: "剩余 0 项待办"
+actual: "剩余 1 项待办"

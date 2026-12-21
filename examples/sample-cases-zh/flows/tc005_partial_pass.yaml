@@ -1,0 +1,4 @@
+outcome: PASS
+summary: "界面成功弹出“导出成功”提示 Toast。"
+expected: "导出成功"
+actual: "导出成功"

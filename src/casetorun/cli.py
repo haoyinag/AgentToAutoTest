@@ -19,6 +19,7 @@ from casetorun.core.models import (
 )
 from casetorun.core.policy import PolicyGate
 from casetorun.evidence.store import EvidenceStore
+from casetorun.i18n import cli_t
 from casetorun.orchestrator import Orchestrator
 from casetorun.parsers import parse_case_file
 from casetorun.reporters import HtmlReporter
@@ -142,6 +143,9 @@ def run_cmd(
         ".casetorun/runs"
     ),
     allow_prod: Annotated[bool, typer.Option("--allow-prod")] = False,
+    lang: Annotated[
+        str, typer.Option("--lang", help="Report/output language: auto|zh-CN|en")
+    ] = "auto",
 ) -> None:
     """Execute tests deterministically, archive evidence, and generate JSON + HTML reports."""
     suite = _load_suite(cases)
@@ -157,9 +161,9 @@ def run_cmd(
         max_retries=retries,
         allow_prod=allow_prod,
     )
-    html_path = HtmlReporter().render(report, run_dir)
+    html_path = HtmlReporter().render(report, run_dir, lang=lang)
 
-    _print_summary(report, run_dir / "report.json", html_path)
+    _print_summary(report, run_dir / "report.json", html_path, lang=lang)
 
 
 @app.command("retry")
@@ -169,6 +173,9 @@ def retry_cmd(
     bindings: Annotated[Path, typer.Option("--bindings")] = Path(".casetorun/bindings.json"),
     adapter: Annotated[str, typer.Option("--adapter")] = "maestro",
     runs_dir: Annotated[Path, typer.Option("--runs-dir")] = Path(".casetorun/runs"),
+    lang: Annotated[
+        str, typer.Option("--lang", help="Report/output language: auto|zh-CN|en")
+    ] = "auto",
 ) -> None:
     """Re-run only FAIL/ERROR ACs from a previous run while preserving first-attempt history."""
     store = EvidenceStore(runs_dir)
@@ -199,21 +206,24 @@ def retry_cmd(
         prior_attempts_by_ac=prior_map,
         only_ac_ids=retry_targets,
     )
-    html_path = HtmlReporter().render(report, run_dir)
-    _print_summary(report, run_dir / "report.json", html_path)
+    html_path = HtmlReporter().render(report, run_dir, lang=lang)
+    _print_summary(report, run_dir / "report.json", html_path, lang=lang)
 
 
 @app.command("report")
 def report_cmd(
     run_id: Annotated[str, typer.Option("--run-id", help="Existing run_id to render HTML report for")],
     runs_dir: Annotated[Path, typer.Option("--runs-dir")] = Path(".casetorun/runs"),
+    lang: Annotated[
+        str, typer.Option("--lang", help="Report/output language: auto|zh-CN|en")
+    ] = "auto",
 ) -> None:
     """Render HTML report from an existing run's report.json."""
     store = EvidenceStore(runs_dir)
     run_dir = store.get_run_dir(run_id)
     report = store.load_report_json(run_dir)
-    html_path = HtmlReporter().render(report, run_dir)
-    typer.secho(f"Rendered HTML report: {html_path}", fg=typer.colors.GREEN)
+    html_path = HtmlReporter().render(report, run_dir, lang=lang)
+    typer.secho(cli_t(lang, "rendered_html", path=html_path), fg=typer.colors.GREEN)
 
 
 @app.command("init-agent")
@@ -241,18 +251,30 @@ def schema_cmd(
         typer.secho(f"Exported schema: {path}", fg=typer.colors.GREEN)
 
 
-def _print_summary(report, json_path: Path, html_path: Path) -> None:
+def _print_summary(report, json_path: Path, html_path: Path, lang: str = "auto") -> None:
     counts = report.metrics.get("cases_by_status", {})
-    typer.echo(f"\nRun ID: {report.run_id} | Suite: {report.suite_name}")
+    typer.echo("\n" + cli_t(lang, "run_header", run_id=report.run_id, suite_name=report.suite_name))
     typer.echo(
-        f"Cases: {report.metrics.get('total_cases', 0)} "
-        f"(PASS={counts.get('PASS', 0)}, FAIL={counts.get('FAIL', 0)}, "
-        f"PARTIAL={counts.get('PARTIAL', 0)}, BLOCKED={counts.get('BLOCKED', 0)}, "
-        f"ERROR={counts.get('ERROR', 0)}, NEEDS_CLARIFICATION={counts.get('NEEDS_CLARIFICATION', 0)})"
+        cli_t(
+            lang,
+            "cases_line",
+            total=report.metrics.get("total_cases", 0),
+            PASS=counts.get("PASS", 0),
+            FAIL=counts.get("FAIL", 0),
+            PARTIAL=counts.get("PARTIAL", 0),
+            BLOCKED=counts.get("BLOCKED", 0),
+            ERROR=counts.get("ERROR", 0),
+            NEEDS_CLARIFICATION=counts.get("NEEDS_CLARIFICATION", 0),
+        )
     )
     typer.echo(
-        f"ACs: {report.metrics.get('executed_acs', 0)}/{report.metrics.get('total_acs', 0)} executed | "
-        f"Flaky ACs: {report.metrics.get('flaky_ac_count', 0)}"
+        cli_t(
+            lang,
+            "acs_line",
+            executed=report.metrics.get("executed_acs", 0),
+            total=report.metrics.get("total_acs", 0),
+            flaky=report.metrics.get("flaky_ac_count", 0),
+        )
     )
-    typer.secho(f"JSON Report: {json_path}", fg=typer.colors.CYAN)
-    typer.secho(f"HTML Report: {html_path}", fg=typer.colors.CYAN)
+    typer.secho(cli_t(lang, "json_report", path=json_path), fg=typer.colors.CYAN)
+    typer.secho(cli_t(lang, "html_report", path=html_path), fg=typer.colors.CYAN)

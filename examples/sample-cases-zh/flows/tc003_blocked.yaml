@@ -1,0 +1,2 @@
+outcome: BLOCKED
+summary: "测试环境同步服务连接被拒绝（ECONNREFUSED），属于环境阻塞。"

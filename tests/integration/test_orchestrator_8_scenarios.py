@@ -55,6 +55,8 @@ def test_eight_trust_scenarios_end_to_end(tmp_path: Path) -> None:
     assert "TC-001" in html_text
     assert "FLAKY" in html_text
     assert "data:image/png;base64," in html_text
+    assert "CaseToRun 测试执行报告" in html_text
+    assert "setLang(" in html_text
 
 
 def test_preflight_failure_blocks_all_automated_cases(tmp_path: Path) -> None:

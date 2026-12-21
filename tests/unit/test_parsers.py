@@ -102,3 +102,79 @@ def test_raw_json_missing_expected_flags_needs_clarification(tmp_path: Path) -> 
     suite = parse_case_file(src)
     assert len(suite.cases) == 1
     assert suite.cases[0].acceptance_criteria[0].automation_mode == AutomationMode.NEEDS_CLARIFICATION
+
+
+def test_exported_xmind_json_4_level_chain_splits_multiline_acs(tmp_path: Path) -> None:
+    exported = {
+        "title": "Sample Feature Suite",
+        "sheets": [
+            {
+                "title": "Sample Feature Suite",
+                "rootTopic": {
+                    "title": "Sample Feature Suite",
+                    "children": [
+                        {
+                            "title": "Widget entry visibility",
+                            "children": [
+                                {
+                                    "title": "1. User is logged in\n2. Profile is complete",
+                                    "children": [
+                                        {
+                                            "title": "1. Open Home screen\n2. Scroll to tools grid",
+                                            "children": [
+                                                {
+                                                    "title": "1. Widget entry is visible\n2. Entry appears after Settings"
+                                                }
+                                            ],
+                                        }
+                                    ],
+                                }
+                            ],
+                        },
+                        {
+                            "title": "Multi-branch case",
+                            "children": [
+                                {
+                                    "title": "1. Branch A precondition",
+                                    "children": [
+                                        {
+                                            "title": "1. Do step A",
+                                            "children": [{"title": "1. Result A"}],
+                                        }
+                                    ],
+                                },
+                                {
+                                    "title": "1. Branch B precondition",
+                                    "children": [
+                                        {
+                                            "title": "1. Do step B",
+                                            "children": [{"title": "1. Result B"}],
+                                        }
+                                    ],
+                                },
+                            ],
+                        },
+                    ],
+                },
+            }
+        ],
+    }
+    src = tmp_path / "exported_xmind.json"
+    src.write_text(json.dumps(exported, ensure_ascii=False), encoding="utf-8")
+
+    suite = parse_case_file(src)
+    assert suite.suite_name == "Sample Feature Suite"
+    assert len(suite.cases) == 3
+
+    c1 = suite.cases[0]
+    assert c1.title == "Widget entry visibility"
+    assert c1.preconditions == ["User is logged in", "Profile is complete"]
+    assert c1.steps == ["Open Home screen", "Scroll to tools grid"]
+    assert [ac.expected for ac in c1.acceptance_criteria] == [
+        "Widget entry is visible",
+        "Entry appears after Settings",
+    ]
+
+    assert suite.cases[1].title == "Multi-branch case (场景 1)"
+    assert suite.cases[2].title == "Multi-branch case (场景 2)"
+
